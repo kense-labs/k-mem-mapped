@@ -1,7 +1,7 @@
 namespace mem_mapped;
 
 import std;
-import .internal.core;
+import .internal.mem_mapped_core;
 
 struct MappedRegion {
     size:     i64  = 64,
@@ -28,7 +28,7 @@ fn plan_move(m: const MappedRegion&, src: i64, dst: i64, len: i64) -> MovePlan {
     if !m.mapped || m.readonly {
         return MovePlan { ok: false, rc: 1, .. };
     }
-    if !core::span_valid(m.size, src, len) || !core::span_valid(m.size, dst, len) {
+    if !mem_mapped_core::span_valid(m.size, src, len) || !mem_mapped_core::span_valid(m.size, dst, len) {
         return MovePlan { ok: false, rc: 2, .. };
     }
     let backward = dst > src && dst < src + len;
