@@ -1,6 +1,6 @@
 # k-mem-mapped
 
-K1019 · 映射切片生命周期 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1019 · 映射切片生命周期 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 内存映射切片生命周期管理器，校验映射激活状态并规划源/目标范围搬移方向（前向/后向拷贝）避免覆盖。
 
@@ -11,7 +11,7 @@ K1019 · 映射切片生命周期 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE)
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import mem_mapped;`：
 
 ```sh
-k add kense-labs/k-mem-mapped --version "^0.1.0"
+k add kense-labs/k-mem-mapped --version "^0.1.1"
 k lock
 k audit
 ```
