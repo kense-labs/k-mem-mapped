@@ -1,0 +1,8 @@
+{
+  "scope": "内存映射切片生命周期管理器，校验映射激活状态并规划源/目标范围搬移方向（前向/后向拷贝）避免覆盖。",
+  "domain": "映射激活标志、源偏移、目标偏移与拷贝长度共 48 组搬移计划校验。",
+  "mutant": [
+    "    let backward = dst > src && dst < src + len;",
+    "    let backward = dst > src;"
+  ]
+}
