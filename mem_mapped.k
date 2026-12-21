@@ -18,13 +18,13 @@ struct MovePlan {
     backward: bool = false,
 }
 
-fn mapped_diagnostic(rc: i64) -> const u8[:] {
+inline fn mapped_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "mapping unmapped or readonly"; }
     return "move span out of mapped bounds";
 }
 
-fn plan_move(m: const MappedRegion&, src: i64, dst: i64, len: i64) -> MovePlan {
+inline fn plan_move(m: const MappedRegion&, src: i64, dst: i64, len: i64) -> MovePlan {
     if !m.mapped || m.readonly {
         return MovePlan { ok: false, rc: 1, .. };
     }
